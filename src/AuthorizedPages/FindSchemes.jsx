@@ -74,6 +74,7 @@ function FindSchemes() {
       const{age,district,gender,income,education,category,employment}=filters
       if(!age || !district || !gender || !income || !education || !category || !employment){
         toast.error("Please fill all details to get an accurate result !!")
+        setIsLoading(false)
       }else{
         //api call
         const response= await findSchemesAPI(filters)
